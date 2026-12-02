@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyInformation_Name">
+          <DataField>CompanyInformation_Name</DataField>
+        </Field>
+        <Field Name="CompanyInformation_Picture">
+          <DataField>CompanyInformation_Picture</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyTelephone">
+          <DataField>CompanyTelephone</DataField>
+        </Field>
+        <Field Name="CommunicationOnline">
+          <DataField>CommunicationOnline</DataField>
+        </Field>
+        <Field Name="ApplicationNo">
+          <DataField>ApplicationNo</DataField>
+        </Field>
+        <Field Name="ApplicationDate">
+          <DataField>ApplicationDate</DataField>
+        </Field>
+        <Field Name="MemberNo">
+          <DataField>MemberNo</DataField>
+        </Field>
+        <Field Name="MemberNames">
+          <DataField>MemberNames</DataField>
+        </Field>
+        <Field Name="EmploymentNo">
+          <DataField>EmploymentNo</DataField>
+        </Field>
+        <Field Name="Telephone">
+          <DataField>Telephone</DataField>
+        </Field>
+        <Field Name="Email">
+          <DataField>Email</DataField>
+        </Field>
+        <Field Name="LoanTypeDescription">
+          <DataField>LoanTypeDescription</DataField>
+        </Field>
+        <Field Name="LoanType">
+          <DataField>LoanType</DataField>
+        </Field>
+        <Field Name="LoanAmount">
+          <DataField>LoanAmount</DataField>
+        </Field>
+        <Field Name="LoanAmountFormat">
+          <DataField>LoanAmountFormat</DataField>
+        </Field>
+        <Field Name="Instalments">
+          <DataField>Instalments</DataField>
+        </Field>
+        <Field Name="BasicPay">
+          <DataField>BasicPay</DataField>
+        </Field>
+        <Field Name="BasicPayFormat">
+          <DataField>BasicPayFormat</DataField>
+        </Field>
+        <Field Name="TotalAllowances">
+          <DataField>TotalAllowances</DataField>
+        </Field>
+        <Field Name="TotalAllowancesFormat">
+          <DataField>TotalAllowancesFormat</DataField>
+        </Field>
+        <Field Name="TotalDeduction">
+          <DataField>TotalDeduction</DataField>
+        </Field>
+        <Field Name="TotalDeductionFormat">
+          <DataField>TotalDeductionFormat</DataField>
+        </Field>
+        <Field Name="InterestRate">
+          <DataField>InterestRate</DataField>
+        </Field>
+        <Field Name="InterestRateFormat">
+          <DataField>InterestRateFormat</DataField>
+        </Field>
+        <Field Name="BosaNo">
+          <DataField>BosaNo</DataField>
+        </Field>
+        <Field Name="IdNo">
+          <DataField>IdNo</DataField>
+        </Field>
+        <Field Name="KraPinNo">
+          <DataField>KraPinNo</DataField>
+        </Field>
+        <Field Name="StaffNo">
+          <DataField>StaffNo</DataField>
+        </Field>
+        <Field Name="Employer">
+          <DataField>Employer</DataField>
+        </Field>
+        <Field Name="PurposeofLoan">
+          <DataField>PurposeofLoan</DataField>
+        </Field>
+        <Field Name="DateSubmitted">
+          <DataField>DateSubmitted</DataField>
+        </Field>
+        <Field Name="Designation">
+          <DataField>Designation</DataField>
+        </Field>
+        <Field Name="DateOfAppointment">
+          <DataField>DateOfAppointment</DataField>
+        </Field>
+        <Field Name="TermsOfAppointment">
+          <DataField>TermsOfAppointment</DataField>
+        </Field>
+        <Field Name="PositionInSacco">
+          <DataField>PositionInSacco</DataField>
+        </Field>
+        <Field Name="FosaBranch">
+          <DataField>FosaBranch</DataField>
+        </Field>
+        <Field Name="WitnessNo">
+          <DataField>WitnessNo</DataField>
+        </Field>
+        <Field Name="WitnessName">
+          <DataField>WitnessName</DataField>
+        </Field>
+        <Field Name="WitnessStaffNo">
+          <DataField>WitnessStaffNo</DataField>
+        </Field>
+        <Field Name="WitnessSignature">
+          <DataField>WitnessSignature</DataField>
+        </Field>
+        <Field Name="LoanAmountText">
+          <DataField>LoanAmountText</DataField>
+        </Field>
+        <Field Name="TotalGuaranteedAmtText">
+          <DataField>TotalGuaranteedAmtText</DataField>
+        </Field>
+        <Field Name="TotalGuaranteed">
+          <DataField>TotalGuaranteed</DataField>
+        </Field>
+        <Field Name="TotalGuaranteedFormat">
+          <DataField>TotalGuaranteedFormat</DataField>
+        </Field>
+        <Field Name="BosaLoans">
+          <DataField>BosaLoans</DataField>
+        </Field>
+        <Field Name="BosaLoansFormat">
+          <DataField>BosaLoansFormat</DataField>
+        </Field>
+        <Field Name="TotalDeposits">
+          <DataField>TotalDeposits</DataField>
+        </Field>
+        <Field Name="TotalDepositsFormat">
+          <DataField>TotalDepositsFormat</DataField>
+        </Field>
+        <Field Name="MonthlyNetSalalry">
+          <DataField>MonthlyNetSalalry</DataField>
+        </Field>
+        <Field Name="MonthlyNetSalalryFormat">
+          <DataField>MonthlyNetSalalryFormat</DataField>
+        </Field>
+        <Field Name="FosaLoans">
+          <DataField>FosaLoans</DataField>
+        </Field>
+        <Field Name="FosaLoansFormat">
+          <DataField>FosaLoansFormat</DataField>
+        </Field>
+        <Field Name="DateOfBirth">
+          <DataField>DateOfBirth</DataField>
+        </Field>
+        <Field Name="EmployerCode">
+          <DataField>EmployerCode</DataField>
+        </Field>
+        <Field Name="MembersPayrollStaffNo">
+          <DataField>MembersPayrollStaffNo</DataField>
+        </Field>
+        <Field Name="MembersDateofBirth">
+          <DataField>MembersDateofBirth</DataField>
+        </Field>
+        <Field Name="MembersEMail">
+          <DataField>MembersEMail</DataField>
+        </Field>
+        <Field Name="MembersCIty">
+          <DataField>MembersCIty</DataField>
+        </Field>
+        <Field Name="MembersPostCode">
+          <DataField>MembersPostCode</DataField>
+        </Field>
+        <Field Name="MembersCurrentAddress">
+          <DataField>MembersCurrentAddress</DataField>
+        </Field>
+        <Field Name="MemberEmployerName">
+          <DataField>MemberEmployerName</DataField>
+        </Field>
+        <Field Name="MemberSignature">
+          <DataField>MemberSignature</DataField>
+        </Field>
+        <Field Name="GuarantorsEntryNo">
+          <DataField>GuarantorsEntryNo</DataField>
+        </Field>
+        <Field Name="GuarantorNo">
+          <DataField>GuarantorNo</DataField>
+        </Field>
+        <Field Name="GuarantorNames">
+          <DataField>GuarantorNames</DataField>
+        </Field>
+        <Field Name="GuarantorEmail">
+          <DataField>GuarantorEmail</DataField>
+        </Field>
+        <Field Name="GuarantorIDNo">
+          <DataField>GuarantorIDNo</DataField>
+        </Field>
+        <Field Name="GuarantorAmount">
+          <DataField>GuarantorAmount</DataField>
+        </Field>
+        <Field Name="GuarantorAmountFormat">
+          <DataField>GuarantorAmountFormat</DataField>
+        </Field>
+        <Field Name="GuarantorPhone">
+          <DataField>GuarantorPhone</DataField>
+        </Field>
+        <Field Name="GuarantorsDateApproved">
+          <DataField>GuarantorsDateApproved</DataField>
+        </Field>
+        <Field Name="GuarantorStaffNo">
+          <DataField>GuarantorStaffNo</DataField>
+        </Field>
+        <Field Name="GuarantorSignature">
+          <DataField>GuarantorSignature</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

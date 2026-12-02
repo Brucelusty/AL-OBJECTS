@@ -1,0 +1,171 @@
+﻿
+Page 50221 "PV Line"
+{
+    PageType = ListPart;
+    SourceTable = "Document Line";
+    AutoSplitKey = true;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field(Type; Rec.Type)
+                {
+                    ApplicationArea = Basic;
+                    TableRelation = "Payment & Receipt Types" where(Type = filter(Payment));
+                }
+                field(AccountType; Rec."Account Type")
+                {
+                    ApplicationArea = Basic;
+                }
+                field("Member No."; Rec."Member No.")
+                {
+                    ApplicationArea = Basic;
+                    LookupPageId = "Member Listing";
+                }
+                field(AccountNo; Rec."Account No.")
+                {
+                    ApplicationArea = Basic;
+
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Members: Record Members;
+                        Accounts: Record "Savings Accounts";
+                        Customer: Record Customer;
+                        Vendor: Record Vendor;
+                        GLAcc: Record "G/L Account";
+                        Bank: Record "Bank Account";
+                    begin
+                        if Rec."Account Type" = Rec."Account Type"::"G/L Account" then begin
+                            Rec."Account No." := '';
+                            GLAcc.Reset();
+                            if Page.RunModal(Page::"Chart of Accounts", GLAcc) = Action::LookupOK then
+                                Rec."Account No." := GLAcc."No.";
+                        end
+                        else
+                            if Rec."Account Type" = Rec."Account Type"::Customer then begin
+                                Rec."Account No." := '';
+                                Customer.Reset();
+                                if Page.RunModal(Page::"Customer List", Customer) = Action::LookupOK then
+                                    Rec."Account No." := Customer."No.";
+                            end
+                            else
+                                if Rec."Account Type" = Rec."Account Type"::Vendor then begin
+                                    Rec."Account No." := '';
+                                    Vendor.Reset();
+                                    if Page.RunModal(Page::"Vendor List", Vendor) = Action::LookupOK then
+                                        Rec."Account No." := Vendor."No.";
+                                    Rec."KRA PIN No." := vendor."KRA Pin No.";
+                                end
+                                else
+                                    if Rec."Account Type" = Rec."Account Type"::"Bank Account" then begin
+                                        Rec."Account No." := '';
+                                        Bank.Reset();
+                                        //if Page.RunModal(Page::"Bank Account List", Vendor) = Action::LookupOK then
+                                        if Page.RunModal(Page::"Bank Account List", Bank) = Action::LookupOK then
+                                            Rec."Account No." := Bank."No.";
+                                    end
+
+                                    else
+                                        if Rec."Account Type" = Rec."Account Type"::Savings then begin
+
+                                            Rec."Account No." := '';
+                                            Accounts.Reset();
+                                            if Rec."Member No." <> '' then
+                                                Accounts.SetRange("Member No.", Rec."Member No.");
+                                            if Page.RunModal(Page::"Member Accounts List", Accounts) = Action::LookupOK then
+                                                Rec."Account No." := Accounts."No.";
+                                        end
+                                        else
+                                            if Rec."Account Type" = Rec."Account Type"::Credit then begin
+                                                Members.Reset();
+                                                if Rec."Member No." <> '' then
+                                                    Members.SetRange("No.", Rec."Member No.");
+                                                if Page.RunModal(Page::"Member Listing", Members) = Action::LookupOK then
+                                                    Rec."Account No." := Members."No.";
+                                            end;
+
+                        Rec.Validate("Account No.");
+                    end;
+
+                }
+                field(Description; Rec.Description)
+                {
+                    ApplicationArea = Basic;
+                }
+                field("KRA PIN No."; Rec."KRA PIN No.")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(Amount; Rec.Amount)
+                {
+                    ApplicationArea = Basic;
+                }
+                field(TaxableAmount; Rec."Taxable Amount")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(TaxAmount; Rec."Tax Amount")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(WithholdingTax; Rec."Withholding Tax")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(VATAmount; Rec."VAT Amount")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(WithholdingVAT; Rec."Withholding VAT")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(NetAmount; Rec."Net Amount")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(AppliestoDocType; Rec."Applies-to Doc. Type")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(AppliestoDocNo; Rec."Applies-to Doc. No.")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(AppliestoID; Rec."Applies-to ID")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(TransactionType; Rec."Transaction Type")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(LoanNo; Rec."Loan No.")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(ShortcutDimension1Code; Rec."Shortcut Dimension 1 Code")
+                {
+                    ApplicationArea = Basic;
+                }
+                field(ShortcutDimension2Code; Rec."Shortcut Dimension 2 Code")
+                {
+                    ApplicationArea = Basic;
+                }
+                field("Purchase Invoice No"; Rec."Purchase Invoice No")
+                {
+                    ApplicationArea = Basic;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

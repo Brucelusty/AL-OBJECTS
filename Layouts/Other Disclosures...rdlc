@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="ReportForNavId_1">
+          <DataField>ReportForNavId_1</DataField>
+        </Field>
+        <Field Name="AsAt">
+          <DataField>AsAt</DataField>
+        </Field>
+        <Field Name="Date">
+          <DataField>Date</DataField>
+        </Field>
+        <Field Name="FinancialYear">
+          <DataField>FinancialYear</DataField>
+        </Field>
+        <Field Name="name">
+          <DataField>name</DataField>
+        </Field>
+        <Field Name="Grossnonperformingloan">
+          <DataField>Grossnonperformingloan</DataField>
+        </Field>
+        <Field Name="GrossnonperformingloanFormat">
+          <DataField>GrossnonperformingloanFormat</DataField>
+        </Field>
+        <Field Name="GrossnonperformingloanLast">
+          <DataField>GrossnonperformingloanLast</DataField>
+        </Field>
+        <Field Name="GrossnonperformingloanLastFormat">
+          <DataField>GrossnonperformingloanLastFormat</DataField>
+        </Field>
+        <Field Name="Interestinsuspense">
+          <DataField>Interestinsuspense</DataField>
+        </Field>
+        <Field Name="InterestinsuspenseFormat">
+          <DataField>InterestinsuspenseFormat</DataField>
+        </Field>
+        <Field Name="InterestinsuspenseLast">
+          <DataField>InterestinsuspenseLast</DataField>
+        </Field>
+        <Field Name="InterestinsuspenseLastFormat">
+          <DataField>InterestinsuspenseLastFormat</DataField>
+        </Field>
+        <Field Name="Totalnonperformingloan">
+          <DataField>Totalnonperformingloan</DataField>
+        </Field>
+        <Field Name="TotalnonperformingloanFormat">
+          <DataField>TotalnonperformingloanFormat</DataField>
+        </Field>
+        <Field Name="TotalnonperformingloanLast">
+          <DataField>TotalnonperformingloanLast</DataField>
+        </Field>
+        <Field Name="TotalnonperformingloanLastFormat">
+          <DataField>TotalnonperformingloanLastFormat</DataField>
+        </Field>
+        <Field Name="Directors">
+          <DataField>Directors</DataField>
+        </Field>
+        <Field Name="DirectorsFormat">
+          <DataField>DirectorsFormat</DataField>
+        </Field>
+        <Field Name="DirectorsLast">
+          <DataField>DirectorsLast</DataField>
+        </Field>
+        <Field Name="DirectorsLastFormat">
+          <DataField>DirectorsLastFormat</DataField>
+        </Field>
+        <Field Name="Employees">
+          <DataField>Employees</DataField>
+        </Field>
+        <Field Name="EmployeesFormat">
+          <DataField>EmployeesFormat</DataField>
+        </Field>
+        <Field Name="EmployeesLast">
+          <DataField>EmployeesLast</DataField>
+        </Field>
+        <Field Name="EmployeesLastFormat">
+          <DataField>EmployeesLastFormat</DataField>
+        </Field>
+        <Field Name="Totalinsiderloans">
+          <DataField>Totalinsiderloans</DataField>
+        </Field>
+        <Field Name="TotalinsiderloansFormat">
+          <DataField>TotalinsiderloansFormat</DataField>
+        </Field>
+        <Field Name="TotalinsiderloansLast">
+          <DataField>TotalinsiderloansLast</DataField>
+        </Field>
+        <Field Name="TotalinsiderloansLastFormat">
+          <DataField>TotalinsiderloansLastFormat</DataField>
+        </Field>
+        <Field Name="Allowanceforloanloss">
+          <DataField>Allowanceforloanloss</DataField>
+        </Field>
+        <Field Name="AllowanceforloanlossFormat">
+          <DataField>AllowanceforloanlossFormat</DataField>
+        </Field>
+        <Field Name="Netnonperformingloans">
+          <DataField>Netnonperformingloans</DataField>
+        </Field>
+        <Field Name="NetnonperformingloansFormat">
+          <DataField>NetnonperformingloansFormat</DataField>
+        </Field>
+        <Field Name="AllowanceforloanlossLast">
+          <DataField>AllowanceforloanlossLast</DataField>
+        </Field>
+        <Field Name="AllowanceforloanlossLastFormat">
+          <DataField>AllowanceforloanlossLastFormat</DataField>
+        </Field>
+        <Field Name="NetnonperformingloansLast">
+          <DataField>NetnonperformingloansLast</DataField>
+        </Field>
+        <Field Name="NetnonperformingloansLastFormat">
+          <DataField>NetnonperformingloansLastFormat</DataField>
+        </Field>
+        <Field Name="othercontigentliabilities">
+          <DataField>othercontigentliabilities</DataField>
+        </Field>
+        <Field Name="othercontigentliabilitiesFormat">
+          <DataField>othercontigentliabilitiesFormat</DataField>
+        </Field>
+        <Field Name="Guaranteesandcommitments">
+          <DataField>Guaranteesandcommitments</DataField>
+        </Field>
+        <Field Name="GuaranteesandcommitmentsFormat">
+          <DataField>GuaranteesandcommitmentsFormat</DataField>
+        </Field>
+        <Field Name="totalcontingentliabilities">
+          <DataField>totalcontingentliabilities</DataField>
+        </Field>
+        <Field Name="totalcontingentliabilitiesFormat">
+          <DataField>totalcontingentliabilitiesFormat</DataField>
+        </Field>
+        <Field Name="Corecapital">
+          <DataField>Corecapital</DataField>
+        </Field>
+        <Field Name="CorecapitalFormat">
+          <DataField>CorecapitalFormat</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratio">
+          <DataField>CorecapitaltoTotalassetratio</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratioFormat">
+          <DataField>CorecapitaltoTotalassetratioFormat</DataField>
+        </Field>
+        <Field Name="liquidityRatio">
+          <DataField>liquidityRatio</DataField>
+        </Field>
+        <Field Name="liquidityRatioFormat">
+          <DataField>liquidityRatioFormat</DataField>
+        </Field>
+        <Field Name="CorecapitalLast">
+          <DataField>CorecapitalLast</DataField>
+        </Field>
+        <Field Name="CorecapitalLastFormat">
+          <DataField>CorecapitalLastFormat</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratioNew">
+          <DataField>CorecapitaltoTotalassetratioNew</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratioNewFormat">
+          <DataField>CorecapitaltoTotalassetratioNewFormat</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratioNewLast">
+          <DataField>CorecapitaltoTotalassetratioNewLast</DataField>
+        </Field>
+        <Field Name="CorecapitaltoTotalassetratioNewLastFormat">
+          <DataField>CorecapitaltoTotalassetratioNewLastFormat</DataField>
+        </Field>
+        <Field Name="Excess1">
+          <DataField>Excess1</DataField>
+        </Field>
+        <Field Name="Excess1Format">
+          <DataField>Excess1Format</DataField>
+        </Field>
+        <Field Name="Excess11">
+          <DataField>Excess11</DataField>
+        </Field>
+        <Field Name="Excess11Format">
+          <DataField>Excess11Format</DataField>
+        </Field>
+        <Field Name="Depositsliabilitiesratio">
+          <DataField>Depositsliabilitiesratio</DataField>
+        </Field>
+        <Field Name="DepositsliabilitiesratioFormat">
+          <DataField>DepositsliabilitiesratioFormat</DataField>
+        </Field>
+        <Field Name="DepositsliabilitiesratioLast">
+          <DataField>DepositsliabilitiesratioLast</DataField>
+        </Field>
+        <Field Name="DepositsliabilitiesratioLastFormat">
+          <DataField>DepositsliabilitiesratioLastFormat</DataField>
+        </Field>
+        <Field Name="CorecapitalDepositsliabilities">
+          <DataField>CorecapitalDepositsliabilities</DataField>
+        </Field>
+        <Field Name="CorecapitalDepositsliabilitiesFormat">
+          <DataField>CorecapitalDepositsliabilitiesFormat</DataField>
+        </Field>
+        <Field Name="CorecapitalDepositsliabilitiesLast">
+          <DataField>CorecapitalDepositsliabilitiesLast</DataField>
+        </Field>
+        <Field Name="CorecapitalDepositsliabilitiesLastFormat">
+          <DataField>CorecapitalDepositsliabilitiesLastFormat</DataField>
+        </Field>
+        <Field Name="xcessdeficiency">
+          <DataField>xcessdeficiency</DataField>
+        </Field>
+        <Field Name="xcessdeficiencyFormat">
+          <DataField>xcessdeficiencyFormat</DataField>
+        </Field>
+        <Field Name="xcessdeficiencyLast">
+          <DataField>xcessdeficiencyLast</DataField>
+        </Field>
+        <Field Name="xcessdeficiencyLastFormat">
+          <DataField>xcessdeficiencyLastFormat</DataField>
+        </Field>
+        <Field Name="Ratio2">
+          <DataField>Ratio2</DataField>
+        </Field>
+        <Field Name="Ratio2Format">
+          <DataField>Ratio2Format</DataField>
+        </Field>
+        <Field Name="Ratio">
+          <DataField>Ratio</DataField>
+        </Field>
+        <Field Name="RatioFormat">
+          <DataField>RatioFormat</DataField>
+        </Field>
+        <Field Name="ExcessLiquidity">
+          <DataField>ExcessLiquidity</DataField>
+        </Field>
+        <Field Name="ExcessLiquidityFormat">
+          <DataField>ExcessLiquidityFormat</DataField>
+        </Field>
+        <Field Name="ExcessLiquidityLast">
+          <DataField>ExcessLiquidityLast</DataField>
+        </Field>
+        <Field Name="ExcessLiquidityLastFormat">
+          <DataField>ExcessLiquidityLastFormat</DataField>
+        </Field>
+        <Field Name="coreCapitalTotalRatio">
+          <DataField>coreCapitalTotalRatio</DataField>
+        </Field>
+        <Field Name="coreCapitalTotalRatioFormat">
+          <DataField>coreCapitalTotalRatioFormat</DataField>
+        </Field>
+        <Field Name="TotalCoreCapital">
+          <DataField>TotalCoreCapital</DataField>
+        </Field>
+        <Field Name="TotalCoreCapitalFormat">
+          <DataField>TotalCoreCapitalFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

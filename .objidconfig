@@ -1,0 +1,9 @@
+{
+    "idRanges": [
+        {
+            "from": 50000,
+            "to": 50999,
+            "description": "AU Innovation Ltd - CalMasterways (renumbered to fit licensed 1-99999 base range)"
+        }
+    ]
+}
